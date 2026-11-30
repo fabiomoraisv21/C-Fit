@@ -33,6 +33,12 @@ Aluno *selecionarAluno(void);
 Aluno *primeiroAluno(void);
 int quantidadeAlunos(void);
 Aluno *inserirAluno(char *nome, char *cpf, int idade, char *plano);
+Aluno *buscarAlunoPorCpf(char *cpf);
 void liberarAlunos(void);
+
+// arquivo alunos.dat
+void carregarAlunos(void);
+void salvarAlunos(void);
+void registrarSaidaDeTodos(void);
 
 #endif

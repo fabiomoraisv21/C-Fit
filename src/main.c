@@ -6,9 +6,16 @@
 #include "historico.h"
 #include "aulas.h"
 #include "ranking.h"
+#include "frequencia.h"
 
 // coloca alguns alunos no sistema pra facilitar os testes
 void carregarExemplo(void) {
+    // os alunos ficam salvos, entao o exemplo pode ja ter sido carregado antes
+    if (buscarAlunoPorCpf("11111111111") != NULL) {
+        printf("\nOs dados de exemplo ja foram carregados.\n");
+        return;
+    }
+
     Aluno *ana = inserirAluno("Ana Souza", "11111111111", 24, "Mensal");
     Aluno *bruno = inserirAluno("Bruno Lima", "22222222222", 31, "Anual");
     Aluno *carla = inserirAluno("Carla Mendes", "33333333333", 19, "Trimestral");
@@ -27,6 +34,9 @@ void carregarExemplo(void) {
     ana->presente = 1;
     bruno->presente = 1;
     carla->presente = 1;
+    registrarFrequencia(ana->id, ENTRADA);
+    registrarFrequencia(bruno->id, ENTRADA);
+    registrarFrequencia(carla->id, ENTRADA);
 
     empilhar(&ana->historico, "Esteira", 1, 20, 0);
     empilhar(&ana->historico, "Agachamento", 4, 12, 30);
@@ -46,14 +56,15 @@ void carregarExemplo(void) {
 
     printf("\nDados de exemplo carregados (5 alunos).\n");
     printf("Ana, Bruno e Carla ja estao na academia.\n");
+    salvarAlunos();
 }
 
 int main(void) {
     int op;
-    int exemploCarregado = 0;
 
     inicializarAparelhos();
     inicializarAulas();
+    carregarAlunos();
 
     do {
         limparTela();
@@ -75,12 +86,7 @@ int main(void) {
             case 4: menuAulas(); break;
             case 5: menuRanking(); break;
             case 9:
-                if (exemploCarregado) {
-                    printf("\nOs dados de exemplo ja foram carregados.\n");
-                } else {
-                    carregarExemplo();
-                    exemploCarregado = 1;
-                }
+                carregarExemplo();
                 pausar();
                 break;
             case 0:
@@ -90,7 +96,13 @@ int main(void) {
                 printf("\nOpcao invalida!\n");
                 pausar();
         }
+        // o historico e as aulas mudam os treinos, entao salva de novo
+        if (op != 0)
+            salvarAlunos();
     } while (op != 0);
+
+    registrarSaidaDeTodos();
+    salvarAlunos();
 
     liberarAlunos();
     liberarAparelhos();

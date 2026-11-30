@@ -26,6 +26,9 @@ No Windows, se o `src/*.c` não funcionar, é só colocar todos os arquivos `.c`
 
 Para testar mais rápido, use a opção 9 do menu, que já coloca 5 alunos de exemplo.
 
+Os dados ficam salvos nos arquivos `alunos.dat` e `frequencia.dat`, criados na pasta
+de onde o programa é executado. Para começar do zero, é só apagar esses dois arquivos.
+
 ## Funcionalidades
 
 **Alunos**
@@ -35,6 +38,8 @@ Para testar mais rápido, use a opção 9 do menu, que já coloca 5 alunos de ex
 - Editar nome, idade ou plano
 - Remover aluno
 - Registrar entrada e saída da academia
+- Ver o histórico de frequência de um aluno (data e horário de cada entrada e saída)
+- Ver todos os registros de frequência
 
 **Aparelhos**
 - Ver quais aparelhos estão livres ou ocupados
@@ -54,6 +59,11 @@ Para testar mais rápido, use a opção 9 do menu, que já coloca 5 alunos de ex
 - Inscrever aluno (se lotar, vai para a lista de espera)
 - Ver a turma e a lista de espera
 - Realizar a aula, que conta um treino para cada participante
+
+**Arquivos**
+- Os alunos ficam salvos e são carregados de novo quando o programa abre
+- Cada entrada e saída fica gravada com data e horário
+- Ao fechar o programa, quem ainda estava na academia recebe saída automática
 
 **Ranking**
 - Ranking por frequência (entradas na academia)
@@ -79,3 +89,10 @@ e dá para desfazer o último caso tenha sido lançado errado.
 **Lista ordenada (ranking.c)**
 Monta o ranking por frequência ou por treinos, colocando cada aluno já na posição certa.
 Se empatar, fica em ordem alfabética.
+
+**Arquivos (frequencia.c e alunos.c)**
+- `frequencia.dat`: cada entrada ou saída é gravada no fim do arquivo com o ID do aluno,
+  a data, o horário e o tipo. Para consultar, o arquivo é lido do começo ao fim.
+- `alunos.dat`: guarda os alunos e o próximo ID, para os IDs não se repetirem quando o
+  programa abrir de novo. Como a struct Aluno tem ponteiros, é gravada uma struct só com os dados.
+- O histórico de exercícios, as filas e as aulas continuam só na memória.

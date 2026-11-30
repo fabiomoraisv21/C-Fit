@@ -5,11 +5,26 @@
 #include "alunos.h"
 #include "aparelhos.h"
 #include "aulas.h"
+#include "frequencia.h"
 #include "utils.h"
+
+#define ARQUIVO_ALUNOS "alunos.dat"
 
 static Aluno *lista = NULL;
 static int proximoId = 1;
 static int totalAlunos = 0;
+
+// o que vai pro arquivo (o Aluno tem ponteiros, entao nao da pra gravar ele direto)
+typedef struct {
+    int id;
+    char nome[50];
+    char cpf[15];
+    int idade;
+    char plano[20];
+    int frequencia;
+    int treinos;
+    int presente;
+} AlunoArquivo;
 
 static void mostrarAluno(Aluno *a) {
     printf("\nID: %d\n", a->id);
@@ -25,7 +40,7 @@ static void mostrarAluno(Aluno *a) {
         printf("Status: fora da academia\n");
 }
 
-static Aluno *buscarPorCpf(char *cpf) {
+Aluno *buscarAlunoPorCpf(char *cpf) {
     Aluno *aux = lista;
     while (aux != NULL) {
         if (strcmp(aux->cpf, cpf) == 0)
@@ -84,6 +99,8 @@ void menuAlunos(void) {
         printf("4. Editar aluno\n");
         printf("5. Remover aluno\n");
         printf("6. Registrar entrada/saida\n");
+        printf("7. Historico de frequencia de um aluno\n");
+        printf("8. Todos os registros de frequencia\n");
         printf("0. Voltar\n");
         op = lerInteiro("Opcao: ");
 
@@ -94,6 +111,8 @@ void menuAlunos(void) {
             case 4: editarAluno(); break;
             case 5: removerAluno(); break;
             case 6: registrarEntradaSaida(); break;
+            case 7: consultarFrequenciaAluno(); break;
+            case 8: listarTodosRegistros(); break;
             case 0: break;
             default: printf("Opcao invalida!\n");
         }
@@ -134,6 +153,74 @@ Aluno *inserirAluno(char *nome, char *cpf, int idade, char *plano) {
     return novo;
 }
 
+// grava todos os alunos no alunos.dat
+// primeiro grava o proximoId, assim os IDs nao se repetem quando o programa abrir de novo
+void salvarAlunos(void) {
+    FILE *arq = fopen(ARQUIVO_ALUNOS, "wb");
+    if (arq == NULL) {
+        printf("Erro ao salvar os alunos.\n");
+        return;
+    }
+
+    fwrite(&proximoId, sizeof(int), 1, arq);
+
+    Aluno *aux = lista;
+    while (aux != NULL) {
+        AlunoArquivo r;
+        r.id = aux->id;
+        strcpy(r.nome, aux->nome);
+        strcpy(r.cpf, aux->cpf);
+        r.idade = aux->idade;
+        strcpy(r.plano, aux->plano);
+        r.frequencia = aux->frequencia;
+        r.treinos = aux->treinos;
+        r.presente = aux->presente;
+        fwrite(&r, sizeof(AlunoArquivo), 1, arq);
+        aux = aux->proximo;
+    }
+    fclose(arq);
+}
+
+// le o alunos.dat quando o programa abre
+// se o arquivo nao existir, e a primeira vez e a lista comeca vazia
+void carregarAlunos(void) {
+    FILE *arq = fopen(ARQUIVO_ALUNOS, "rb");
+    if (arq == NULL)
+        return;
+
+    int idSalvo;
+    if (fread(&idSalvo, sizeof(int), 1, arq) != 1) {
+        fclose(arq);
+        return;
+    }
+
+    AlunoArquivo r;
+    while (fread(&r, sizeof(AlunoArquivo), 1, arq) == 1) {
+        Aluno *a = inserirAluno(r.nome, r.cpf, r.idade, r.plano);
+        if (a == NULL)
+            break;
+        a->id = r.id;
+        a->frequencia = r.frequencia;
+        a->treinos = r.treinos;
+        a->presente = r.presente;
+    }
+    proximoId = idSalvo;
+    fclose(arq);
+}
+
+// quando o programa fecha, quem ainda esta na academia recebe saida
+void registrarSaidaDeTodos(void) {
+    Aluno *aux = lista;
+    while (aux != NULL) {
+        if (aux->presente) {
+            aux->presente = 0;
+            registrarFrequencia(aux->id, SAIDA);
+            printf("Saida automatica: %s\n", aux->nome);
+        }
+        aux = aux->proximo;
+    }
+}
+
 void cadastrarAluno(void) {
     char nome[50], cpf[15], plano[20];
     int idade;
@@ -146,7 +233,7 @@ void cadastrarAluno(void) {
         lerTexto("CPF (so numeros): ", cpf, 15);
     }
 
-    if (buscarPorCpf(cpf) != NULL) {
+    if (buscarAlunoPorCpf(cpf) != NULL) {
         printf("Ja tem um aluno com esse CPF.\n");
         return;
     }
@@ -157,6 +244,7 @@ void cadastrarAluno(void) {
     Aluno *novo = inserirAluno(nome, cpf, idade, plano);
     if (novo != NULL)
         printf("\nAluno cadastrado! ID: %d\n", novo->id);
+    salvarAlunos();
 }
 
 void listarAlunos(void) {
@@ -229,6 +317,7 @@ void editarAluno(void) {
             default: printf("Opcao invalida!\n");
         }
     } while (op != 0);
+    salvarAlunos();
 }
 
 void removerAluno(void) {
@@ -255,6 +344,10 @@ void removerAluno(void) {
     sairDosAparelhos(atual->id);
     sairDasAulas(atual->id);
 
+    // se estava na academia, registra a saida antes de apagar
+    if (atual->presente)
+        registrarFrequencia(atual->id, SAIDA);
+
     if (anterior == NULL)
         lista = atual->proximo;
     else
@@ -264,10 +357,12 @@ void removerAluno(void) {
     liberarPilha(&atual->historico);
     free(atual);
     totalAlunos--;
+    salvarAlunos();
 }
 
 // se o aluno estava fora, registra entrada (+1 na frequencia)
 // se estava dentro, registra saida e libera o aparelho que ele estava usando
+// nos dois casos grava no arquivo de frequencia
 void registrarEntradaSaida(void) {
     Aluno *a = selecionarAluno();
     if (a == NULL)
@@ -275,13 +370,16 @@ void registrarEntradaSaida(void) {
 
     if (a->presente) {
         a->presente = 0;
+        registrarFrequencia(a->id, SAIDA);
         printf("Saida registrada: %s saiu da academia.\n", a->nome);
         sairDosAparelhos(a->id);
     } else {
         a->presente = 1;
         a->frequencia++;
+        registrarFrequencia(a->id, ENTRADA);
         printf("Entrada registrada: bem-vindo(a), %s! Frequencia: %d\n", a->nome, a->frequencia);
     }
+    salvarAlunos();
 }
 
 Aluno *buscarAlunoPorId(int id) {
