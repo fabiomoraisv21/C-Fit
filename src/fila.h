@@ -6,7 +6,6 @@
 
 typedef struct NoFila {
     int idAluno;
-    char nome[50];
     struct NoFila *proximo;
 } NoFila;
 
@@ -18,8 +17,8 @@ typedef struct {
 
 void inicializarFila(Fila *f);
 int filaVazia(Fila *f);
-int enfileirar(Fila *f, int idAluno, char *nome);
-int desenfileirar(Fila *f, int *idAluno, char *nome);
+int enfileirar(Fila *f, int idAluno);
+int desenfileirar(Fila *f, int *idAluno);
 int posicaoNaFila(Fila *f, int idAluno);
 int removerDaFila(Fila *f, int idAluno);
 void liberarFila(Fila *f);

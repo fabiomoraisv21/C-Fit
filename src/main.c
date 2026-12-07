@@ -11,7 +11,9 @@
 // coloca alguns alunos no sistema pra facilitar os testes
 void carregarExemplo(void) {
     // os alunos ficam salvos, entao o exemplo pode ja ter sido carregado antes
-    if (buscarAlunoPorCpf("11111111111") != NULL) {
+    if (buscarAlunoPorCpf("11111111111") != NULL || buscarAlunoPorCpf("22222222222") != NULL ||
+        buscarAlunoPorCpf("33333333333") != NULL || buscarAlunoPorCpf("44444444444") != NULL ||
+        buscarAlunoPorCpf("55555555555") != NULL) {
         printf("\nOs dados de exemplo ja foram carregados.\n");
         return;
     }
@@ -50,9 +52,9 @@ void carregarExemplo(void) {
     empilhar(&elisa->historico, "Remada", 3, 12, 35);
     elisa->treinos = 1;
 
-    inscreverAlunoDireto(1, carla->id, carla->nome);
-    inscreverAlunoDireto(1, ana->id, ana->nome);
-    inscreverAlunoDireto(3, elisa->id, elisa->nome);
+    inscreverAlunoDireto(1, carla->id);
+    inscreverAlunoDireto(1, ana->id);
+    inscreverAlunoDireto(3, elisa->id);
 
     printf("\nDados de exemplo carregados (5 alunos).\n");
     printf("Ana, Bruno e Carla ja estao na academia.\n");

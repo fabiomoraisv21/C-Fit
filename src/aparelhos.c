@@ -11,21 +11,13 @@ static Aparelho *escolherAparelho(void) {
     return &aparelhos[n - 1];
 }
 
-static char *nomeDoAluno(int id) {
-    Aluno *a = buscarAlunoPorId(id);
-    if (a == NULL)
-        return "?";
-    return a->nome;
-}
-
 // passa o aparelho pro primeiro da fila, ou deixa livre se nao tiver ninguem
 static void chamarProximo(Aparelho *ap) {
     int id;
-    char nome[50];
 
-    if (desenfileirar(&ap->espera, &id, nome)) {
+    if (desenfileirar(&ap->espera, &id)) {
         ap->idAlunoUsando = id;
-        printf("Proximo da fila: %s agora esta usando o aparelho %s.\n", nome, ap->nome);
+        printf("Proximo da fila: %s agora esta usando o aparelho %s.\n", nomeDoAluno(id), ap->nome);
     } else {
         ap->idAlunoUsando = 0;
         printf("Ninguem na fila, o aparelho %s ficou livre.\n", ap->nome);
@@ -116,7 +108,7 @@ void usarAparelho(void) {
     if (ap->idAlunoUsando == 0) {
         ap->idAlunoUsando = a->id;
         printf("%s esta usando o aparelho %s.\n", a->nome, ap->nome);
-    } else if (enfileirar(&ap->espera, a->id, a->nome)) {
+    } else if (enfileirar(&ap->espera, a->id)) {
         printf("Aparelho ocupado. %s entrou na fila na posicao %d.\n", a->nome, ap->espera.tamanho);
     }
 }
@@ -150,7 +142,7 @@ void verFilaAparelho(void) {
     NoFila *aux = ap->espera.inicio;
     int pos = 1;
     while (aux != NULL) {
-        printf("%d. %s (ID %d)\n", pos, aux->nome, aux->idAluno);
+        printf("%d. %s (ID %d)\n", pos, nomeDoAluno(aux->idAluno), aux->idAluno);
         aux = aux->proximo;
         pos++;
     }

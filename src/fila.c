@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "fila.h"
 
 void inicializarFila(Fila *f) {
@@ -14,14 +13,13 @@ int filaVazia(Fila *f) {
 }
 
 // coloca no fim da fila
-int enfileirar(Fila *f, int idAluno, char *nome) {
+int enfileirar(Fila *f, int idAluno) {
     NoFila *novo = malloc(sizeof(NoFila));
     if (novo == NULL) {
         printf("Erro ao alocar memoria\n");
         return 0;
     }
     novo->idAluno = idAluno;
-    strcpy(novo->nome, nome);
     novo->proximo = NULL;
 
     if (f->fim == NULL)
@@ -33,16 +31,14 @@ int enfileirar(Fila *f, int idAluno, char *nome) {
     return 1;
 }
 
-// tira do inicio da fila e devolve o id e o nome de quem saiu
-int desenfileirar(Fila *f, int *idAluno, char *nome) {
+// tira do inicio da fila e devolve o id de quem saiu
+int desenfileirar(Fila *f, int *idAluno) {
     if (filaVazia(f))
         return 0;
 
     NoFila *aux = f->inicio;
     if (idAluno != NULL)
         *idAluno = aux->idAluno;
-    if (nome != NULL)
-        strcpy(nome, aux->nome);
 
     f->inicio = aux->proximo;
     if (f->inicio == NULL)
@@ -93,5 +89,5 @@ int removerDaFila(Fila *f, int idAluno) {
 }
 
 void liberarFila(Fila *f) {
-    while (desenfileirar(f, NULL, NULL));
+    while (desenfileirar(f, NULL));
 }

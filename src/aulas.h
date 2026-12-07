@@ -25,7 +25,7 @@ void inscreverEmAula(void);
 void verInscritos(void);
 void realizarAula(void);
 
-void inscreverAlunoDireto(int idAula, int idAluno, char *nome);
+void inscreverAlunoDireto(int idAula, int idAluno);
 void sairDasAulas(int idAluno);
 
 #endif

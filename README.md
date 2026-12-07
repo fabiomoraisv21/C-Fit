@@ -53,12 +53,13 @@ de onde o programa é executado. Para começar do zero, é só apagar esses dois
 - Ver o último exercício feito
 - Desfazer o último registro
 - Ver o histórico completo
+- Só quem registrou entrada pode registrar exercício
 
 **Aulas coletivas** (Spinning, Funcional e Pilates)
 - Ver as aulas, vagas e quantos estão esperando
 - Inscrever aluno (se lotar, vai para a lista de espera)
 - Ver a turma e a lista de espera
-- Realizar a aula, que conta um treino para cada participante
+- Realizar a aula, que conta um treino para cada aluno que está na academia (os outros ficam com falta)
 
 **Arquivos**
 - Os alunos ficam salvos e são carregados de novo quando o programa abre

@@ -392,6 +392,13 @@ Aluno *buscarAlunoPorId(int id) {
     return NULL;
 }
 
+char *nomeDoAluno(int id) {
+    Aluno *a = buscarAlunoPorId(id);
+    if (a == NULL)
+        return "?";
+    return a->nome;
+}
+
 // pede o ID e devolve o aluno (ou NULL se nao achar)
 Aluno *selecionarAluno(void) {
     if (lista == NULL) {

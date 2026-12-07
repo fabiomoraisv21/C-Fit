@@ -29,6 +29,7 @@ void registrarEntradaSaida(void);
 
 // usadas pelos outros arquivos
 Aluno *buscarAlunoPorId(int id);
+char *nomeDoAluno(int id);
 Aluno *selecionarAluno(void);
 Aluno *primeiroAluno(void);
 int quantidadeAlunos(void);

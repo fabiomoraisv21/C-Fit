@@ -34,6 +34,11 @@ void registrarExercicio(void) {
     if (a == NULL)
         return;
 
+    if (!a->presente) {
+        printf("%s nao registrou entrada na academia.\n", a->nome);
+        return;
+    }
+
     char nome[50];
     printf("\nNovo exercicio para %s\n", a->nome);
     lerTexto("Exercicio: ", nome, 50);

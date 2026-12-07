@@ -70,10 +70,10 @@ void listarAulas(void) {
 }
 
 // usada so nos dados de exemplo
-void inscreverAlunoDireto(int idAula, int idAluno, char *nome) {
+void inscreverAlunoDireto(int idAula, int idAluno) {
     Aula *au = &aulas[idAula - 1];
     if (posicaoNaFila(&au->inscritos, idAluno) == 0)
-        enfileirar(&au->inscritos, idAluno, nome);
+        enfileirar(&au->inscritos, idAluno);
 }
 
 void inscreverEmAula(void) {
@@ -90,7 +90,7 @@ void inscreverEmAula(void) {
         return;
     }
 
-    if (!enfileirar(&au->inscritos, a->id, a->nome))
+    if (!enfileirar(&au->inscritos, a->id))
         return;
 
     pos = au->inscritos.tamanho;
@@ -116,13 +116,14 @@ void verInscritos(void) {
     while (aux != NULL) {
         if (pos == au->vagas + 1)
             printf("Lista de espera:\n");
-        printf("  %d. %s (ID %d)\n", pos, aux->nome, aux->idAluno);
+        printf("  %d. %s (ID %d)\n", pos, nomeDoAluno(aux->idAluno), aux->idAluno);
         aux = aux->proximo;
         pos++;
     }
 }
 
-// tira os primeiros da fila (ate encher as vagas), cada um ganha +1 treino
+// tira os primeiros da fila (ate encher as vagas)
+// quem esta na academia ganha +1 treino, quem nao esta fica com falta
 // quem estava esperando vira o inicio da fila pra proxima turma
 void realizarAula(void) {
     listarAulas();
@@ -133,17 +134,21 @@ void realizarAula(void) {
         return;
     }
 
-    printf("\nAula de %s comecando! Participantes:\n", au->nome);
+    printf("\nAula de %s comecando! Turma:\n", au->nome);
 
+    int chamados = 0;
     int participantes = 0;
     int id;
-    char nome[50];
-    while (participantes < au->vagas && desenfileirar(&au->inscritos, &id, nome)) {
+    while (chamados < au->vagas && desenfileirar(&au->inscritos, &id)) {
         Aluno *a = buscarAlunoPorId(id);
-        if (a != NULL)
+        chamados++;
+        if (a != NULL && a->presente) {
             a->treinos++;
-        participantes++;
-        printf("  %d. %s\n", participantes, nome);
+            participantes++;
+            printf("  %d. %s\n", chamados, a->nome);
+        } else {
+            printf("  %d. %s (faltou)\n", chamados, nomeDoAluno(id));
+        }
     }
 
     printf("%d aluno(s) fizeram a aula.\n", participantes);
