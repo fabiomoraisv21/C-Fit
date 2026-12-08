@@ -76,7 +76,7 @@ int main(void) {
         printf("3. Historico de exercicios\n");
         printf("4. Aulas coletivas\n");
         printf("5. Ranking\n");
-        printf("9. Carregar dados de exemplo\n");
+        printf("6. Carregar dados de exemplo\n");
         printf("0. Sair\n");
         printf("Alunos cadastrados: %d\n", quantidadeAlunos());
         op = lerInteiro("Opcao: ");
@@ -87,7 +87,7 @@ int main(void) {
             case 3: menuHistorico(); break;
             case 4: menuAulas(); break;
             case 5: menuRanking(); break;
-            case 9:
+            case 6:
                 carregarExemplo();
                 pausar();
                 break;

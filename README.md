@@ -24,7 +24,7 @@ Ou direto com o gcc:
 
 No Windows, se o `src/*.c` não funcionar, é só colocar todos os arquivos `.c` no comando.
 
-Para testar mais rápido, use a opção 9 do menu, que já coloca 5 alunos de exemplo.
+Para testar mais rápido, use a opção 6 do menu, que já coloca 5 alunos de exemplo.
 
 Os dados ficam salvos nos arquivos `alunos.dat` e `frequencia.dat`, criados na pasta
 de onde o programa é executado. Para começar do zero, é só apagar esses dois arquivos.
