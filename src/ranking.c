@@ -5,15 +5,13 @@
 #include "alunos.h"
 #include "utils.h"
 
-// o no so aponta pro aluno, nao copia os dados dele
 typedef struct NoRanking {
     Aluno *aluno;
     int pontos;
     struct NoRanking *proximo;
 } NoRanking;
 
-// insere mantendo a ordem do maior pro menor
-// se empatar, quem tem o nome menor (ordem alfabetica) fica na frente
+// se empatar vai por ordem alfabetica
 static NoRanking *inserirOrdenado(NoRanking *inicio, Aluno *aluno, int pontos) {
     NoRanking *novo = malloc(sizeof(NoRanking));
     if (novo == NULL) {
@@ -65,7 +63,6 @@ static void mostrarRanking(int tipo) {
     else
         printf("\nRanking por treinos:\n\n");
 
-    // quem empata fica na mesma posicao
     int pos = 0, cont = 0, ultimo = -1;
     NoRanking *aux = ranking;
     while (aux != NULL) {
@@ -78,7 +75,6 @@ static void mostrarRanking(int tipo) {
         aux = aux->proximo;
     }
 
-    // libera so os nos do ranking, os alunos continuam no cadastro
     while (ranking != NULL) {
         NoRanking *prox = ranking->proximo;
         free(ranking);

@@ -1,9 +1,6 @@
 #ifndef PILHA_H
 #define PILHA_H
 
-// Pilha (o ultimo que entra e o primeiro que sai)
-// usada no historico de exercicios: o mais recente fica no topo
-
 typedef struct Exercicio {
     char nome[50];
     int series;

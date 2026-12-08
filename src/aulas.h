@@ -3,9 +3,6 @@
 
 #include "fila.h"
 
-// aulas coletivas: os primeiros 'vagas' da fila fazem a aula,
-// o resto fica esperando a proxima turma
-
 #define TOTAL_AULAS 3
 
 typedef struct {

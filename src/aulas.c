@@ -69,7 +69,6 @@ void listarAulas(void) {
     }
 }
 
-// usada so nos dados de exemplo
 void inscreverAlunoDireto(int idAula, int idAluno) {
     Aula *au = &aulas[idAula - 1];
     if (posicaoNaFila(&au->inscritos, idAluno) == 0)
@@ -122,9 +121,7 @@ void verInscritos(void) {
     }
 }
 
-// tira os primeiros da fila (ate encher as vagas)
-// quem esta na academia ganha +1 treino, quem nao esta fica com falta
-// quem estava esperando vira o inicio da fila pra proxima turma
+// quem nao esta na academia fica com falta
 void realizarAula(void) {
     listarAulas();
     Aula *au = escolherAula();
@@ -156,7 +153,6 @@ void realizarAula(void) {
         printf("Quem estava na espera ja esta na proxima turma.\n");
 }
 
-// tira o aluno de todas as aulas (quando ele e removido do cadastro)
 void sairDasAulas(int idAluno) {
     for (int i = 0; i < TOTAL_AULAS; i++)
         removerDaFila(&aulas[i].inscritos, idAluno);

@@ -1,9 +1,6 @@
 #ifndef FILA_H
 #define FILA_H
 
-// Fila (o primeiro que entra e o primeiro que sai)
-// usada na espera dos aparelhos e nas inscricoes das aulas
-
 typedef struct NoFila {
     int idAluno;
     struct NoFila *proximo;

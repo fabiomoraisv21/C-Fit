@@ -14,7 +14,7 @@ static Aluno *lista = NULL;
 static int proximoId = 1;
 static int totalAlunos = 0;
 
-// o que vai pro arquivo (o Aluno tem ponteiros, entao nao da pra gravar ele direto)
+// o Aluno tem ponteiros, entao grava essa struct no arquivo
 typedef struct {
     int id;
     char nome[50];
@@ -50,7 +50,6 @@ Aluno *buscarAlunoPorCpf(char *cpf) {
     return NULL;
 }
 
-// o cpf tem que ter exatamente 11 numeros
 static int cpfValido(char *cpf) {
     int i;
     for (i = 0; cpf[i] != '\0'; i++) {
@@ -60,7 +59,6 @@ static int cpfValido(char *cpf) {
     return i == 11;
 }
 
-// o plano e escolhido por numero, assim nao tem como digitar errado
 static void lerPlano(char *plano) {
     printf("Plano:\n1. Mensal\n2. Trimestral\n3. Anual\n");
     int op = lerInteiroIntervalo("Opcao: ", 1, 3);
@@ -72,7 +70,6 @@ static void lerPlano(char *plano) {
         strcpy(plano, "Anual");
 }
 
-// ve se 'busca' aparece dentro do nome, sem ligar pra maiuscula/minuscula
 static int contemTexto(char *nome, char *busca) {
     char a[50], b[50];
     int i;
@@ -153,8 +150,7 @@ Aluno *inserirAluno(char *nome, char *cpf, int idade, char *plano) {
     return novo;
 }
 
-// grava todos os alunos no alunos.dat
-// primeiro grava o proximoId, assim os IDs nao se repetem quando o programa abrir de novo
+// grava o proximoId antes pra nao repetir ID depois
 void salvarAlunos(void) {
     FILE *arq = fopen(ARQUIVO_ALUNOS, "wb");
     if (arq == NULL) {
@@ -181,8 +177,6 @@ void salvarAlunos(void) {
     fclose(arq);
 }
 
-// le o alunos.dat quando o programa abre
-// se o arquivo nao existir, e a primeira vez e a lista comeca vazia
 void carregarAlunos(void) {
     FILE *arq = fopen(ARQUIVO_ALUNOS, "rb");
     if (arq == NULL)
@@ -208,7 +202,6 @@ void carregarAlunos(void) {
     fclose(arq);
 }
 
-// quando o programa fecha, quem ainda esta na academia recebe saida
 void registrarSaidaDeTodos(void) {
     Aluno *aux = lista;
     while (aux != NULL) {
@@ -340,11 +333,9 @@ void removerAluno(void) {
         return;
     }
 
-    // antes de apagar, tira o aluno dos aparelhos e das aulas
     sairDosAparelhos(atual->id);
     sairDasAulas(atual->id);
 
-    // se estava na academia, registra a saida antes de apagar
     if (atual->presente)
         registrarFrequencia(atual->id, SAIDA);
 
@@ -360,9 +351,6 @@ void removerAluno(void) {
     salvarAlunos();
 }
 
-// se o aluno estava fora, registra entrada (+1 na frequencia)
-// se estava dentro, registra saida e libera o aparelho que ele estava usando
-// nos dois casos grava no arquivo de frequencia
 void registrarEntradaSaida(void) {
     Aluno *a = selecionarAluno();
     if (a == NULL)
@@ -399,7 +387,6 @@ char *nomeDoAluno(int id) {
     return a->nome;
 }
 
-// pede o ID e devolve o aluno (ou NULL se nao achar)
 Aluno *selecionarAluno(void) {
     if (lista == NULL) {
         printf("\nNenhum aluno cadastrado.\n");

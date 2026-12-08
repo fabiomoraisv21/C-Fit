@@ -23,7 +23,6 @@ void pausar(void) {
     limparBuffer();
 }
 
-// tira os espacos do comeco e do fim do texto
 static void tirarEspacos(char *texto) {
     int inicio = 0;
     while (texto[inicio] == ' ' || texto[inicio] == '\t')
@@ -37,9 +36,6 @@ static void tirarEspacos(char *texto) {
     texto[fim - inicio] = '\0';
 }
 
-// le uma linha inteira, tira o \n e os espacos das pontas
-// retorna 1 se deu certo e 0 se o texto era maior que o campo
-// se a entrada acabar (Ctrl+D / Ctrl+Z) o programa fecha
 static int lerLinha(char *destino, int tamanho) {
     if (fgets(destino, tamanho, stdin) == NULL) {
         printf("\nEntrada encerrada.\n");
@@ -47,7 +43,7 @@ static int lerLinha(char *destino, int tamanho) {
     }
 
     if (strchr(destino, '\n') == NULL) {
-        limparBuffer();   // digitou mais do que cabe
+        limparBuffer();
         return 0;
     }
     destino[strcspn(destino, "\n")] = '\0';
@@ -67,7 +63,6 @@ void lerTexto(char *msg, char *destino, int tamanho) {
     }
 }
 
-// nome so pode ter letras e espacos (letras com acento tambem valem)
 void lerNome(char *msg, char *destino, int tamanho) {
     while (1) {
         lerTexto(msg, destino, tamanho);
@@ -84,7 +79,6 @@ void lerNome(char *msg, char *destino, int tamanho) {
     }
 }
 
-// so aceita se o usuario digitar um numero inteiro
 int lerInteiro(char *msg) {
     char buffer[32];
     char *fim;
@@ -109,7 +103,7 @@ int lerInteiroIntervalo(char *msg, int min, int max) {
     return valor;
 }
 
-// le um numero com virgula, aceita ponto ou virgula (12.5 ou 12,5)
+// aceita 12.5 e 12,5
 float lerFloatIntervalo(char *msg, float min, float max) {
     char buffer[32];
     char *fim;
@@ -121,7 +115,6 @@ float lerFloatIntervalo(char *msg, float min, float max) {
             if (virgula != NULL)
                 *virgula = '.';
 
-            // so aceita digitos e um ponto (assim "inf", "1e5" etc nao passam)
             int valido = 1, pontos = 0;
             for (int i = 0; buffer[i] != '\0'; i++) {
                 if (buffer[i] == '.')

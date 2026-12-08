@@ -11,7 +11,6 @@ static Aparelho *escolherAparelho(void) {
     return &aparelhos[n - 1];
 }
 
-// passa o aparelho pro primeiro da fila, ou deixa livre se nao tiver ninguem
 static void chamarProximo(Aparelho *ap) {
     int id;
 
@@ -78,7 +77,6 @@ void listarAparelhos(void) {
     }
 }
 
-// se estiver livre o aluno ja usa, se estiver ocupado ele vai pro fim da fila
 void usarAparelho(void) {
     Aluno *a = selecionarAluno();
     if (a == NULL)
@@ -89,7 +87,7 @@ void usarAparelho(void) {
         return;
     }
 
-    // o aluno so pode usar ou esperar um aparelho de cada vez
+    // so pode um aparelho por vez
     for (int i = 0; i < TOTAL_APARELHOS; i++) {
         if (aparelhos[i].idAlunoUsando == a->id) {
             printf("%s ja esta usando o aparelho %s.\n", a->nome, aparelhos[i].nome);
@@ -148,8 +146,6 @@ void verFilaAparelho(void) {
     }
 }
 
-// chamada quando o aluno sai da academia ou e removido:
-// tira ele das filas e, se estava usando algum aparelho, passa pro proximo
 void sairDosAparelhos(int idAluno) {
     for (int i = 0; i < TOTAL_APARELHOS; i++) {
         removerDaFila(&aparelhos[i].espera, idAluno);

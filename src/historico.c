@@ -67,7 +67,6 @@ void verUltimoExercicio(void) {
            a->nome, e->nome, e->series, e->repeticoes, e->carga);
 }
 
-// tira o exercicio do topo (caso tenha sido registrado errado)
 void desfazerUltimoExercicio(void) {
     Aluno *a = selecionarAluno();
     if (a == NULL)

@@ -1,8 +1,6 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-// funcoes de leitura e de tela usadas em todo o programa
-
 void limparBuffer(void);
 void limparTela(void);
 void pausar(void);

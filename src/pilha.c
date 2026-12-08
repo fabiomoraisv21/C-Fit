@@ -12,7 +12,6 @@ int pilhaVazia(Pilha *p) {
     return p->topo == NULL;
 }
 
-// coloca no topo
 int empilhar(Pilha *p, char *nome, int series, int repeticoes, float carga) {
     Exercicio *novo = malloc(sizeof(Exercicio));
     if (novo == NULL) {
@@ -30,7 +29,6 @@ int empilhar(Pilha *p, char *nome, int series, int repeticoes, float carga) {
     return 1;
 }
 
-// tira do topo; se removido nao for NULL, copia os dados pra ele
 int desempilhar(Pilha *p, Exercicio *removido) {
     if (pilhaVazia(p))
         return 0;
@@ -45,7 +43,6 @@ int desempilhar(Pilha *p, Exercicio *removido) {
     return 1;
 }
 
-// mostra do topo (mais recente) ate a base
 void imprimirPilha(Pilha *p) {
     Exercicio *aux = p->topo;
     int i = 1;

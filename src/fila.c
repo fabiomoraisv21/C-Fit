@@ -12,7 +12,6 @@ int filaVazia(Fila *f) {
     return f->inicio == NULL;
 }
 
-// coloca no fim da fila
 int enfileirar(Fila *f, int idAluno) {
     NoFila *novo = malloc(sizeof(NoFila));
     if (novo == NULL) {
@@ -31,7 +30,6 @@ int enfileirar(Fila *f, int idAluno) {
     return 1;
 }
 
-// tira do inicio da fila e devolve o id de quem saiu
 int desenfileirar(Fila *f, int *idAluno) {
     if (filaVazia(f))
         return 0;
@@ -49,7 +47,6 @@ int desenfileirar(Fila *f, int *idAluno) {
     return 1;
 }
 
-// retorna a posicao do aluno na fila (1, 2, 3...) ou 0 se ele nao estiver nela
 int posicaoNaFila(Fila *f, int idAluno) {
     NoFila *aux = f->inicio;
     int pos = 1;
@@ -63,7 +60,6 @@ int posicaoNaFila(Fila *f, int idAluno) {
 }
 
 // tira um aluno de qualquer lugar da fila
-// (usado quando ele sai da academia ou e removido do cadastro)
 int removerDaFila(Fila *f, int idAluno) {
     NoFila *atual = f->inicio;
     NoFila *anterior = NULL;

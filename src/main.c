@@ -8,9 +8,7 @@
 #include "ranking.h"
 #include "frequencia.h"
 
-// coloca alguns alunos no sistema pra facilitar os testes
 void carregarExemplo(void) {
-    // os alunos ficam salvos, entao o exemplo pode ja ter sido carregado antes
     if (buscarAlunoPorCpf("11111111111") != NULL || buscarAlunoPorCpf("22222222222") != NULL ||
         buscarAlunoPorCpf("33333333333") != NULL || buscarAlunoPorCpf("44444444444") != NULL ||
         buscarAlunoPorCpf("55555555555") != NULL) {
@@ -32,7 +30,6 @@ void carregarExemplo(void) {
     diego->frequencia = 15;
     elisa->frequencia = 20;
 
-    // Ana, Bruno e Carla estao na academia
     ana->presente = 1;
     bruno->presente = 1;
     carla->presente = 1;
@@ -98,7 +95,6 @@ int main(void) {
                 printf("\nOpcao invalida!\n");
                 pausar();
         }
-        // o historico e as aulas mudam os treinos, entao salva de novo
         if (op != 0)
             salvarAlunos();
     } while (op != 0);

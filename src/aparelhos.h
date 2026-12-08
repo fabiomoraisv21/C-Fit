@@ -3,8 +3,6 @@
 
 #include "fila.h"
 
-// cada aparelho tem a sua fila de espera
-
 #define TOTAL_APARELHOS 5
 
 typedef struct {

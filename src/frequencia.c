@@ -6,14 +6,11 @@
 
 #define ARQUIVO_FREQUENCIA "frequencia.dat"
 
-// grava o registro no fim do arquivo
-// o modo "ab" cria o arquivo se ele ainda nao existir
 void registrarFrequencia(int idAluno, int tipo) {
     RegistroFrequencia r;
     r.idAluno = idAluno;
     r.tipo = tipo;
 
-    // pega a data e a hora do computador
     time_t agora = time(NULL);
     struct tm *t = localtime(&agora);
     strftime(r.data, 11, "%d/%m/%Y", t);
@@ -28,7 +25,6 @@ void registrarFrequencia(int idAluno, int tipo) {
     fclose(arq);
 }
 
-// le o arquivo todo e mostra so os registros do aluno
 void consultarFrequenciaAluno(void) {
     int id = lerInteiro("ID do aluno: ");
     Aluno *a = buscarAlunoPorId(id);
@@ -64,7 +60,7 @@ void listarTodosRegistros(void) {
         return;
     }
 
-    // vai pro fim do arquivo pra saber quantos registros tem, depois volta pro comeco
+    // vai pro fim pra contar os registros
     fseek(arq, 0, SEEK_END);
     long total = ftell(arq) / sizeof(RegistroFrequencia);
     fseek(arq, 0, SEEK_SET);
