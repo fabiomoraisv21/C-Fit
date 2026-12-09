@@ -7,7 +7,7 @@ Equipe 'Amigos da ES':
 - Fábio Morais Vieira (202600687)
 - Maria Eduarda de Oliveira Gualberto (202604078)
 - Maria Clara de Andrade e Silva (202600694)
-- Lucas Hipólito Batista Carvalho (202604076)
+- Lucas Hipólito Batista de Carvalho (202604076)
 - Tiago Henrique Silva Fabrini (202604085)
 
 ## Como compilar
